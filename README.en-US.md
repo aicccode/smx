@@ -1,10 +1,52 @@
-# SMX - Multi-language implementation of the Chinese national cryptographic algorithms (SM2, SM3, SM4)
+# SMX · Multi-language implementation of the Chinese national cryptographic algorithms (SM2 / SM3 / SM4 / SM9)
+
+[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementations-by-language) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#why-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 [中文](README.md) | English | [Español](README.es-ES.md)
 
 Built entirely on the commercial cryptographic algorithm standards published by the State Cryptography Administration (OSCCA), this project provides complete implementations of the core Chinese national algorithms SM2, SM3, SM4 and SM9 in nine mainstream programming languages — **Java, JavaScript, Swift, Rust, Go, C, C#, Python and Dart** — with **zero third-party dependencies**.
 
 Every implementation strictly follows the algorithm specifications and test vectors published by the State Cryptography Administration, and its output matches the official test reference values exactly, so it can be used directly in the development and deployment of commercial cryptographic products.
+
+## Quick start
+
+All nine languages share the same API semantics. Python example (drop the [`python/`](python/) directory into your project — no dependencies to install):
+
+```python
+from smx import SM3, SM4, sm2_gen_key_pair, sm2_sign, sm2_verify
+
+# SM3 hashing
+digest = SM3().update("hello".encode()).finish().hash_hex_upper()
+
+# SM4-CBC encryption/decryption (key and IV must be exactly 16 bytes)
+cipher = SM4()
+cipher.set_key(bytes(range(16)), bytes(16))
+ct = cipher.encrypt("a secret message")
+assert cipher.decrypt(ct) == "a secret message"
+
+# SM2 digital signatures (keys are lowercase hex strings)
+private_key, public_key = sm2_gen_key_pair()
+sig = sm2_sign("Alice", "message", private_key)
+assert sm2_verify("Alice", sig, "message", public_key)
+```
+
+For complete SM9 examples (signatures, encryption, key exchange, encapsulation), see [Using SM9](#using-sm9) below.
+
+## Table of contents
+
+- [Why SMX](#why-smx)
+- [Choosing a version: high-performance or high-security](#choosing-a-version-high-performance-or-high-security)
+- [Quick start](#quick-start)
+- [Feature matrix](#feature-matrix)
+- [Project structure](#project-structure)
+- [Implementations by language](#implementations-by-language)
+- [Using SM9](#using-sm9)
+- [Security notes](#security-notes)
+- [Performance](#performance)
+- [Cross-language demo](#cross-language-demo)
+- [Algorithm overview](#algorithm-overview)
+- [Reference documents](#reference-documents)
+- [License](#license)
 
 ## Why SMX
 

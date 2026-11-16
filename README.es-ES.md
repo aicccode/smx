@@ -1,12 +1,54 @@
 
 
-# SMX - Implementación Multilingüe de Algoritmos Criptográficos Nacionales
+# SMX · Implementación Multilingüe de Algoritmos Criptográficos Nacionales (SM2 / SM3 / SM4 / SM9)
+
+[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementaciones-por-lenguaje) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#por-qu%C3%A9-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 [中文](README.md) | [English](README.en-US.md) | Español
 
 Basado completamente en los estándares de algoritmos criptográficos comerciales publicados por la Administración Estatal de Criptografía, esta implementación logra la aplicación integral de los algoritmos criptográficos nacionales SM2, SM3, SM4 y SM9 en nueve lenguajes de programación principales: **Java, JavaScript, Swift, Rust, Go, C, C#, Python y Dart**, con **cero dependencias de terceros**.
 
 Todas las implementaciones siguen estrictamente las especificaciones algorítmicas y los casos de prueba publicados por la Administración Estatal de Criptografía. La salida de los algoritmos coincide completamente con los estándares de prueba oficiales, por lo que pueden aplicarse directamente al desarrollo y despliegue de productos de criptografía comercial.
+
+## Inicio rápido
+
+Los nueve lenguajes comparten la misma semántica de API. Ejemplo en Python (copia el directorio [`python/`](python/) a tu proyecto — sin dependencias que instalar):
+
+```python
+from smx import SM3, SM4, sm2_gen_key_pair, sm2_sign, sm2_verify
+
+# Hash SM3
+digest = SM3().update("hola".encode()).finish().hash_hex_upper()
+
+# Cifrado/descifrado SM4-CBC (la clave y el IV deben tener exactamente 16 bytes)
+cipher = SM4()
+cipher.set_key(bytes(range(16)), bytes(16))
+ct = cipher.encrypt("un mensaje secreto")
+assert cipher.decrypt(ct) == "un mensaje secreto"
+
+# Firma digital SM2 (las claves son cadenas hexadecimales en minúsculas)
+private_key, public_key = sm2_gen_key_pair()
+sig = sm2_sign("Alice", "mensaje", private_key)
+assert sm2_verify("Alice", sig, "mensaje", public_key)
+```
+
+Para ejemplos completos de SM9 (firmas, cifrado, intercambio de claves, encapsulación), consulta [Uso de SM9](#uso-de-sm9) más abajo.
+
+## Índice
+
+- [Por qué SMX](#por-qu%C3%A9-smx)
+- [Elegir versión: alto rendimiento o alta seguridad](#elegir-versi%C3%B3n-alto-rendimiento-o-alta-seguridad)
+- [Inicio rápido](#inicio-r%C3%A1pido)
+- [Matriz de funcionalidades](#matriz-de-funcionalidades)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Implementaciones por lenguaje](#implementaciones-por-lenguaje)
+- [Uso de SM9](#uso-de-sm9)
+- [Notas de seguridad](#notas-de-seguridad)
+- [Rendimiento](#rendimiento)
+- [Demo interlenguajes](#demo-interlenguajes)
+- [Descripción de los algoritmos](#descripci%C3%B3n-de-los-algoritmos)
+- [Documentación de referencia](#documentaci%C3%B3n-de-referencia)
+- [Licencia](#licencia)
 
 ## Por qué SMX
 

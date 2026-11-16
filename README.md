@@ -1,10 +1,52 @@
-# SMX - 国密算法多语言实现
+# SMX · 国密算法多语言实现（SM2 / SM3 / SM4 / SM9）
+
+[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#各语言实现) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#为什么选择-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 中文 | [English](README.en-US.md) | [Español](README.es-ES.md)
 
 完全基于国家密码管理局发布的商用密码算法标准，在**零第三方依赖**的前提下，实现 SM2、SM3、SM4、SM9 国密核心算法在 **Java、JavaScript、Swift、Rust、Go、C、C#、Python、Dart** 九种主流编程语言下的全维度落地。
 
 所有实现均严格遵循国家密码管理局发布的算法规范与测试用例，算法输出与官方测试基准完全一致，可直接应用于商用密码产品的研发与部署。
+
+## 快速上手
+
+九种语言的接口语义完全一致，下面以 Python 为例（把 [`python/`](python/) 目录放进项目即可，无需安装任何依赖）：
+
+```python
+from smx import SM3, SM4, sm2_gen_key_pair, sm2_sign, sm2_verify
+
+# SM3 哈希
+digest = SM3().update("你好".encode()).finish().hash_hex_upper()
+
+# SM4-CBC 加解密（密钥与 IV 必须正好 16 字节）
+cipher = SM4()
+cipher.set_key(bytes(range(16)), bytes(16))
+ct = cipher.encrypt("要加密的消息")
+assert cipher.decrypt(ct) == "要加密的消息"
+
+# SM2 数字签名（密钥为小写十六进制字符串）
+private_key, public_key = sm2_gen_key_pair()
+sig = sm2_sign("Alice", "消息", private_key)
+assert sm2_verify("Alice", sig, "消息", public_key)
+```
+
+SM9 的完整示例（签名、加密、密钥交换、密钥封装）见下文 [SM9 用法](#sm9-用法)。
+
+## 目录
+
+- [为什么选择 SMX](#为什么选择-smx)
+- [版本选择：高性能版与高安全版](#版本选择高性能版与高安全版)
+- [快速上手](#快速上手)
+- [功能矩阵](#功能矩阵)
+- [项目结构](#项目结构)
+- [各语言实现](#各语言实现)
+- [SM9 用法](#sm9-用法)
+- [安全说明](#安全说明)
+- [性能](#性能)
+- [跨语言 Demo](#跨语言demo)
+- [算法简介](#算法简介)
+- [参考文档](#参考文档)
+- [License](#license)
 
 ## 为什么选择 SMX
 
