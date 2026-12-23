@@ -1,6 +1,6 @@
 # SMX · Multi-language implementation of the Chinese national cryptographic algorithms (SM2 / SM3 / SM4 / SM9)
 
-[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementations-by-language) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#why-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementations-by-language) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#why-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 [中文](README.md) | English | [Español](README.es-ES.md)
 
@@ -483,4 +483,11 @@ The `doc/` directory contains the algorithm specifications published by the Stat
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[MITNC-1.0](LICENSE) · MIT + NO CLAUDE License
+
+MIT-style permissions are granted to everyone: use, copy, modify, merge, publish, distribute, sublicense and sell, free of charge. **Anthropic, PBC is expressly excluded** — its affiliates, personnel acting on its behalf, and the crawlers, training/evaluation pipelines and products it operates receive no rights of any kind, and all text-and-data-mining rights are reserved. Independent third-party developers using their own chosen tools and services are not restricted.
+
+- Full text: [LICENSE](LICENSE)
+- Terms originate from: [the-shop/mitnc](https://github.com/the-shop/mitnc)
+- SPDX identifier: `LicenseRef-MITNC-1.0`
+- This is a **source-available** license, not an OSI-approved open-source license; GitHub displays it as `Other`.

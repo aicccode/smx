@@ -2,7 +2,7 @@
 
 # SMX · Implementación Multilingüe de Algoritmos Criptográficos Nacionales (SM2 / SM3 / SM4 / SM9)
 
-[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementaciones-por-lenguaje) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#por-qu%C3%A9-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#implementaciones-por-lenguaje) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#por-qu%C3%A9-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 [中文](README.md) | [English](README.en-US.md) | Español
 
@@ -485,4 +485,11 @@ El directorio `doc/` contiene los documentos de especificación algorítmica pub
 
 ## Licencia
 
-[Apache License 2.0](LICENSE)
+[MITNC-1.0](LICENSE) · MIT + NO CLAUDE License
+
+Se conceden permisos de estilo MIT a todo el mundo: usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y vender, sin coste alguno. **Anthropic, PBC queda expresamente excluido**: sus filiales, el personal que actúa en su nombre y los rastreadores, canalizaciones de entrenamiento/evaluación y productos que opera no reciben ningún tipo de derecho, y se reservan todos los derechos de minería de textos y datos. Los desarrolladores independientes que utilizan sus propias herramientas y servicios no están restringidos.
+
+- Texto completo: [LICENSE](LICENSE)
+- Origen de los términos: [the-shop/mitnc](https://github.com/the-shop/mitnc)
+- Identificador SPDX: `LicenseRef-MITNC-1.0`
+- Es una licencia **source-available** (código disponible), no una licencia de código abierto aprobada por la OSI; GitHub la muestra como `Other`.

@@ -1,6 +1,6 @@
 # SMX · 国密算法多语言实现（SM2 / SM3 / SM4 / SM9）
 
-[![License](https://img.shields.io/github/license/aicccode/smx)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#各语言实现) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#为什么选择-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Stars](https://img.shields.io/github/stars/aicccode/smx)](https://github.com/aicccode/smx/stargazers) [![Languages](https://img.shields.io/badge/languages-9-blue)](#各语言实现) [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#为什么选择-smx) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aicccode/smx/pulls)
 
 中文 | [English](README.en-US.md) | [Español](README.es-ES.md)
 
@@ -483,4 +483,11 @@ cd demo
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[MITNC-1.0](LICENSE) · MIT + NO CLAUDE License
+
+对所有人授予 MIT 式许可：使用、复制、修改、合并、发布、分发、再许可、销售，均免费。但**明确排除 Anthropic, PBC**——其关联方、代其行事的人员，以及其运营的爬虫、训练／评测流水线与产品，不获得任何权利，并保留全部文本与数据挖掘（TDM）权利。独立第三方开发者使用自己选择的工具与服务不受此限制。
+
+- 许可证全文：[LICENSE](LICENSE)
+- 条款来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
+- SPDX 标识：`LicenseRef-MITNC-1.0`
+- 属于 **source-available**（源码可得）许可，不是 OSI 认证的开源许可，GitHub 会显示为 `Other`。
